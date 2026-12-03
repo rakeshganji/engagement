@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Rakesh Ganji &amp; Navya Sri Bollam — Engagement Invitation</title>
+  <meta name="description" content="Together with their families, Rakesh Ganji &amp; Navya Sri Bollam invite you to celebrate their engagement on December 13, 2026 at 10:45 AM." />
+
+  <!-- Preconnect & Google Fonts: Playfair Display + Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="https://i.pinimg.com/736x/70/e0/3a/70e03adb8885462ddc95dd584c5541db.jpg" />
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & BASE RESET
+       ========================================================================= */
+    :root {
+      --ivory: #fbf7f0;
+      --blush: #f7e6ea;
+      --blush-deep: #eed2d9;
+      --wine: #6e1f2f;
+      --wine-dark: #4e1220;
+      --wine-soft: #8d3043;
+      --gold: #d6b26e;
+      --gold-light: #f4e2b8;
+      --gold-dark: #a67c37;
+      --ink: #3c2228;
+      --ink-muted: #6c4c53;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      background-color: var(--ivory);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 12%, rgba(244, 214, 222, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 28%, rgba(214, 178, 110, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 18% 68%, rgba(244, 214, 222, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 86% 88%, rgba(214, 178, 110, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, #fcf8f2 0%, #f9ecee 34%, #fbf6ee 68%, #f7e7eb 100%);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    body.book-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Subtle paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.25;
+      background-image: radial-gradient(rgba(110, 31, 47, 0.06) 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+    }
+
+    /* Pause animations when off-screen for smooth mobile FPS */
+    .anim-paused,
+    .anim-paused * {
+      animation-play-state: paused !important;
+    }
+
+    /* =========================================================================
+       1. OPENING 3D WINE-VELVET BOOK OVERLAY
+       ========================================================================= */
+    #book-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 42%, #fdf5f7 0%, #f5dde3 58%, #ead0d8 100%);
+      perspective: 1400px;
+      overflow: hidden;
+      transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #book-intro.zooming-out {
+      transform: scale(1.24);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #book-intro.hidden {
+      display: none;
+    }
+
+    /* Parallax blurred 3D roses behind & in front of the book */
+    .intro-rose {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 0.25s ease-out;
+    }
+
+    .intro-rose.back-1 {
+      top: -28px;
+      left: -34px;
+      width: clamp(135px, 34vw, 210px);
+      opacity: 0.55;
+      filter: drop-shadow(0 12px 16px rgba(110, 31, 47, 0.16));
+      z-index: 1;
+    }
+
+    .intro-rose.back-2 {
+      bottom: -24px;
+      right: -36px;
+      width: clamp(145px, 38vw, 230px);
+      opacity: 0.55;
+      filter: drop-shadow(0 12px 18px rgba(110, 31, 47, 0.18));
+      z-index: 1;
+    }
+
+    .intro-rose.front-1 {
+      bottom: 8%;
+      left: -26px;
+      width: clamp(92px, 23vw, 138px);
+      opacity: 0.85;
+      filter: drop-shadow(0 16px 22px rgba(78, 18, 32, 0.24));
+      z-index: 6;
+    }
+
+    .intro-rose.front-2 {
+      top: 10%;
+      right: -24px;
+      width: clamp(86px, 22vw, 128px);
+      opacity: 0.82;
+      filter: drop-shadow(0 14px 20px rgba(78, 18, 32, 0.22));
+      z-index: 6;
+    }
+
+    /* 3D Book Container */
+    .book-stage {
+      position: relative;
+      z-index: 4;
+      width: min(76vw, 290px);
+      aspect-ratio: 3 / 4.25;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: bookFloat 4s ease-in-out infinite;
+    }
+
+    .book-stage.opening {
+      animation: none;
+      transform: translateX(18%) scale(1.12);
+    }
+
+    @keyframes bookFloat {
+      0%, 100% { transform: translateY(0) rotateY(-6deg) rotateX(3deg); }
+      50% { transform: translateY(-9px) rotateY(-2deg) rotateX(1deg); }
+    }
+
+    /* Book shadow */
+    .book-shadow {
+      position: absolute;
+      inset: 14px -8px -18px 10px;
+      border-radius: 18px;
+      background: radial-gradient(ellipse at center, rgba(78, 18, 32, 0.36) 0%, rgba(78, 18, 32, 0.08) 65%, transparent 100%);
+      transform: translateZ(-26px);
+      pointer-events: none;
+    }
+
+    /* Book Spine */
+    .book-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 24px;
+      background: linear-gradient(90deg, #3c0c17 0%, #5a1625 45%, #7c2638 80%, #4b101d 100%);
+      transform-origin: left center;
+      transform: rotateY(90deg) translateX(-24px);
+      border-radius: 4px 0 0 4px;
+    }
+
+    /* Book Inside First Page (Visible when cover swings open) */
+    .book-inside-page {
+      position: absolute;
+      inset: 5px 4px 5px 10px;
+      border-radius: 4px 12px 12px 4px;
+      background:
+        linear-gradient(90deg, rgba(110, 31, 47, 0.14) 0%, rgba(251, 247, 240, 1) 14%, #fdf9f2 100%);
+      border: 1px solid rgba(214, 178, 110, 0.55);
+      box-shadow: inset 0 0 22px rgba(214, 178, 110, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      transform: translateZ(-1px);
+    }
+
+    .book-inside-page .inside-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(214, 178, 110, 0.65);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+    }
+
+    .book-inside-page .inside-names {
+      font-family: var(--font-serif);
+      color: var(--wine);
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .book-inside-page .inside-date {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    /* Book Front Cover (3D swinging wine-velvet cover) */
+    .book-cover {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.25s cubic-bezier(0.32, 0.04, 0.22, 1);
+      border-radius: 6px 14px 14px 6px;
+    }
+
+    .book-stage.opening .book-cover {
+      transform: rotateY(-158deg);
+    }
+
+    .book-cover-front,
+    .book-cover-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 6px 14px 14px 6px;
+    }
+
+    .book-cover-front {
+      background:
+        radial-gradient(circle at 28% 22%, rgba(168, 56, 78, 0.42) 0%, transparent 56%),
+        radial-gradient(circle at 78% 82%, rgba(56, 11, 22, 0.55) 0%, transparent 60%),
+        linear-gradient(135deg, #7f2537 0%, #6e1f2f 46%, #4f1220 100%);
+      box-shadow:
+        inset 12px 0 18px rgba(40, 6, 14, 0.45),
+        inset -2px 0 5px rgba(244, 226, 184, 0.25),
+        0 18px 34px rgba(78, 18, 32, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      overflow: hidden;
+    }
+
+    /* Subtle velvet sheen sweep */
+    .book-cover-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 22%, rgba(244, 226, 184, 0.14) 48%, transparent 72%);
+      transform: translateX(-100%);
+      animation: velvetSheen 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes velvetSheen {
+      0%, 55% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
+    }
+
+    .book-cover-back {
+      background: linear-gradient(135deg, #5a1726 0%, #48101c 100%);
+      transform: rotateY(180deg);
+      border: 1px solid rgba(214, 178, 110, 0.3);
+    }
+
+    /* Double Champagne Gold Border on Cover */
+    .cover-border-outer {
+      width: 100%;
+      height: 100%;
+      border: 1.8px solid var(--gold);
+      border-radius: 4px 10px 10px 4px;
+      padding: 6px;
+      display: flex;
+      position: relative;
+    }
+
+    .cover-border-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(244, 226, 184, 0.6);
+      border-radius: 3px 8px 8px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px 12px;
+      position: relative;
+      text-align: center;
+    }
+
+    /* Ornamental Gold Corners on Cover */
+    .cover-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--gold-light);
+      border-style: solid;
+      opacity: 0.85;
+    }
+    .cover-corner.tl { top: 6px; left: 6px; border-width: 1.5px 0 0 1.5px; }
+    .cover-corner.tr { top: 6px; right: 6px; border-width: 1.5px 1.5px 0 0; }
+    .cover-corner.bl { bottom: 6px; left: 6px; border-width: 0 0 1.5px 1.5px; }
+    .cover-corner.br { bottom: 6px; right: 6px; border-width: 0 1.5px 1.5px 0; }
+
+    .cover-ganesh-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 1.4px solid rgba(244, 226, 184, 0.75);
+      background: radial-gradient(circle, rgba(244, 226, 184, 0.14) 0%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(214, 178, 110, 0.22);
+    }
+
+    .cover-subtitle {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .cover-monogram {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      background: linear-gradient(135deg, #fff4d6 0%, #e1bc74 48%, #c69a4b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .cover-divider {
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .cover-date {
+      font-size: 0.64rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(244, 226, 184, 0.9);
+      font-weight: 500;
+    }
+
+    /* Loader & Tap Prompt below Book */
+    .intro-status {
+      position: relative;
+      z-index: 7;
+      margin-top: 26px;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .loader-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--wine);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .loader-spinner {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(110, 31, 47, 0.2);
+      border-top-color: var(--wine);
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .tap-prompt {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: rgba(255, 252, 247, 0.88);
+      border: 1.2px solid rgba(214, 178, 110, 0.8);
+      color: var(--wine);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(110, 31, 47, 0.14);
+      cursor: pointer;
+      animation: promptPulse 2.2s ease-in-out infinite;
+    }
+
+    .tap-prompt.visible {
+      display: inline-flex;
+    }
+
+    @keyframes promptPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 22px rgba(110, 31, 47, 0.14); }
+      50% { transform: scale(1.04); box-shadow: 0 10px 28px rgba(110, 31, 47, 0.22); }
+    }
+
+    /* =========================================================================
+       PERSISTENT DECOR: FALLING PETALS CANVAS, CORNER ROSES & MARIGOLD STRINGS
+       ========================================================================= */
+    #petal-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .corner-rose {
+      position: fixed;
+      pointer-events: none;
+      z-index: 8;
+      width: clamp(82px, 21vw, 132px);
+      opacity: 0.78;
+      will-change: transform;
+      transition: transform 0.2s linear;
+    }
+    .corner-rose.tl { top: -22px; left: -24px; }
+    .corner-rose.tr { top: -22px; right: -24px; transform: scaleX(-1); }
+    .corner-rose.bl { bottom: -24px; left: -24px; transform: scaleY(-1); }
+    .corner-rose.br { bottom: -24px; right: -24px; transform: scale(-1, -1); }
+
+    /* Gently swinging marigold strings at top */
+    .marigold-garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 7;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 6vw;
+    }
+
+    .marigold-string {
+      width: 24px;
+      transform-origin: top center;
+      animation: marigoldSway 4.8s ease-in-out infinite;
+      opacity: 0.9;
+    }
+
+    .marigold-string:nth-child(2) { animation-duration: 5.5s; animation-delay: -1.1s; height: 92px; }
+    .marigold-string:nth-child(3) { animation-duration: 4.4s; animation-delay: -2.2s; height: 74px; }
+    .marigold-string:nth-child(4) { animation-duration: 5.2s; animation-delay: -0.7s; height: 96px; }
+    .marigold-string:nth-child(5) { animation-duration: 4.9s; animation-delay: -1.8s; height: 112px; }
+
+    @keyframes marigoldSway {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+
+    /* =========================================================================
+       MAIN CONTINUOUS INVITATION FLOW
+       ========================================================================= */
+    main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .section-block {
+      position: relative;
+      padding: clamp(44px, 8dvh, 72px) 22px;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 6.2vw, 2.3rem);
+      font-weight: 600;
+      color: var(--wine);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .gold-flourish {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px auto 22px;
+      width: 150px;
+    }
+
+    .gold-flourish::before,
+    .gold-flourish::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .gold-diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* =========================================================================
+       2. FIRST PAGE (HERO) — EXACTLY ONE PHONE SCREEN HIGH (100dvh)
+       ========================================================================= */
+    #hero {
+      min-height: 100dvh;
+      height: 100dvh;
+      max-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(18px, 3dvh, 30px) 20px clamp(14px, 2.4dvh, 24px);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(4px, 1.1dvh, 10px);
+    }
+
+    .ganesh-medallion {
+      width: clamp(54px, 13vw, 68px);
+      height: clamp(54px, 13vw, 68px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffdf8 0%, #f8ebd2 72%, #ecd19b 100%);
+      border: 1.8px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(184, 140, 70, 0.25), inset 0 0 0 3px rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Animated Couple Portrait in Gold Circle Below Ganesh ji */
+    .hero-couple-frame {
+      position: relative;
+      width: clamp(128px, 33vw, 174px);
+      height: clamp(128px, 33vw, 174px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #fffdf9 0%, #fbf2e6 68%, #f4dfe3 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 26px rgba(184, 140, 70, 0.28), inset 0 0 0 3px rgba(214, 178, 110, 0.28);
+      padding: 6px;
+      margin: clamp(2px, 0.5dvh, 6px) 0;
+      overflow: hidden;
+      flex-shrink: 0;
+      animation: coupleFloat 4.2s ease-in-out infinite;
+    }
+
+    .hero-couple-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .couple-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+    }
+
+    .couple-photo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .couple-photo-wrap.use-fallback .couple-photo-img {
+      display: none;
+    }
+
+    .couple-photo-wrap.use-fallback .couple-photo-fallback {
+      display: block;
+    }
+
+    @keyframes coupleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .hero-kicker {
+      font-size: clamp(0.64rem, 2.2vw, 0.75rem);
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 2px;
+    }
+
+    .hero-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 7.2vw, 2.55rem);
+      font-weight: 700;
+      color: var(--wine);
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-parents {
+      font-size: clamp(0.72rem, 2.7vw, 0.84rem);
+      font-weight: 400;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-parents strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hero-amp {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.35rem, 5.2vw, 1.85rem);
+      color: var(--gold-dark);
+      line-height: 1;
+      margin: clamp(0px, 0.3dvh, 3px) 0;
+    }
+
+    .hero-invite-line {
+      max-width: 340px;
+      font-size: clamp(0.74rem, 2.8vw, 0.88rem);
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-top: clamp(4px, 0.8dvh, 8px);
+    }
+
+    /* Animated Scroll-Down Arrow */
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--wine);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      flex-shrink: 0;
+    }
+
+    .scroll-arrow {
+      width: 22px;
+      height: 22px;
+      animation: bounceDown 1.9s ease-in-out infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); opacity: 0.65; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* =========================================================================
+       3. SAVE THE DATE — INTERACTIVE UNROLLING SCROLL, COUNTDOWN & CALENDAR
+       ========================================================================= */
+    .scroll-stage {
+      position: relative;
+      width: min(92vw, 390px);
+      margin: 10px auto 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Top Golden Rod */
+    .scroll-rod {
+      position: relative;
+      width: 100%;
+      height: 22px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #fae8be 0%, #d4ac61 48%, #9b6f2b 100%);
+      box-shadow: 0 5px 14px rgba(110, 31, 47, 0.22);
+      z-index: 4;
+    }
+
+    .scroll-rod::before,
+    .scroll-rod::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff5d9 0%, #d6b26e 52%, #8e6122 100%);
+      box-shadow: 0 2px 6px rgba(78, 18, 32, 0.25);
+    }
+    .scroll-rod::before { left: -10px; }
+    .scroll-rod::after { right: -10px; }
+
+    /* Unrolling Parchment Body */
+    .scroll-paper-wrapper {
+      width: 88%;
+      overflow: hidden;
+      height: 24px;
+      transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 50% 35%, #fffdf8 0%, #f9efe1 72%, #f1e1ca 100%);
+      box-shadow:
+        inset 0 10px 14px rgba(145, 98, 42, 0.14),
+        inset 0 -10px 14px rgba(145, 98, 42, 0.14),
+        0 14px 28px rgba(110, 31, 47, 0.14);
+      border-left: 1px solid rgba(184, 140, 70, 0.42);
+      border-right: 1px solid rgba(184, 140, 70, 0.42);
+    }
+
+    .scroll-paper-wrapper.dragging {
+      transition: none;
+    }
+
+    .scroll-paper-inner {
+      padding: 26px 20px 28px;
+      position: relative;
+    }
+
+    .scroll-gold-frame {
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 22px 16px;
+      position: relative;
+      background: rgba(255, 253, 249, 0.65);
+    }
+
+    .scroll-gold-frame::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(214, 178, 110, 0.55);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .scroll-rose-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+    }
+    .scroll-rose-corner.tl { top: -8px; left: -8px; }
+    .scroll-rose-corner.tr { top: -8px; right: -8px; transform: scaleX(-1); }
+    .scroll-rose-corner.bl { bottom: -8px; left: -8px; transform: scaleY(-1); }
+    .scroll-rose-corner.br { bottom: -8px; right: -8px; transform: scale(-1, -1); }
+
+    .scroll-date-label {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 8px;
+    }
+
+    .scroll-date-main {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 6vw, 2rem);
+      font-weight: 700;
+      color: var(--wine);
+      margin: 6px 0 4px;
+      line-height: 1.15;
+    }
+
+    .scroll-date-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .scroll-date-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    /* Bottom Roller & Hanging Tassel */
+    .scroll-bottom-rod {
+      position: relative;
+      width: 96%;
+      height: 16px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fae8be 0%, #d4ac61 52%, #9b6f2b 100%);
+      box-shadow: 0 5px 12px rgba(110, 31, 47, 0.2);
+      z-index: 4;
+    }
+
+    .tassel-handle {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: grab;
+      touch-action: none;
+      padding: 0 24px 12px;
+      transition: transform 0.2s ease, opacity 0.4s ease;
+    }
+
+    .tassel-handle:active {
+      cursor: grabbing;
+    }
+
+    .tassel-cord {
+      width: 3px;
+      height: 24px;
+      background: linear-gradient(180deg, #c69a4b, #6e1f2f);
+    }
+
+    .tassel-knot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f7e7c0, #c69a4b 65%, #7c5419);
+      box-shadow: 0 2px 6px rgba(78, 18, 32, 0.28);
+    }
+
+    .tassel-fringe {
+      width: 24px;
+      height: 36px;
+      background: repeating-linear-gradient(
+        90deg,
+        #6e1f2f 0px,
+        #6e1f2f 2px,
+        #8e2c40 2px,
+        #8e2c40 4px,
+        #d6b26e 4px,
+        #d6b26e 5px
+      );
+      border-radius: 4px 4px 12px 12px;
+      box-shadow: 0 6px 12px rgba(110, 31, 47, 0.22);
+    }
+
+    .tassel-hint {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--wine);
+      background: rgba(255, 252, 247, 0.9);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 178, 110, 0.7);
+      box-shadow: 0 4px 12px rgba(110, 31, 47, 0.1);
+      transition: opacity 0.35s ease;
+    }
+
+    .tassel-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .finger-guide {
+      display: inline-block;
+      animation: pullFinger 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pullFinger {
+      0%, 100% { transform: translateY(0); }
+      55% { transform: translateY(7px); }
+    }
+
+    /* Confetti / Petal Burst Layer inside Save the Date */
+    .burst-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 20;
+    }
+
+    .burst-piece {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      border-radius: 50% 10% 50% 10%;
+      opacity: 0;
+      animation: burstFly 1.35s cubic-bezier(0.16, 0.84, 0.34, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      75% { opacity: 0.95; }
+      100% { transform: translate(var(--bx), var(--by)) scale(1) rotate(var(--br)); opacity: 0; }
+    }
+
+    /* Live Countdown Grid */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 390px;
+      margin: 0 auto 22px;
+    }
+
+    .countdown-card {
+      background: rgba(255, 253, 249, 0.84);
+      border: 1.2px solid rgba(214, 178, 110, 0.65);
+      border-radius: 14px;
+      padding: 12px 6px;
+      box-shadow: 0 6px 18px rgba(110, 31, 47, 0.08);
+    }
+
+    .countdown-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 5.4vw, 1.75rem);
+      font-weight: 700;
+      color: var(--wine);
+      line-height: 1.1;
+    }
+
+    .countdown-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 4px;
+    }
+
+    /* Primary & Secondary Action Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7e2537 0%, #6e1f2f 55%, #541422 100%);
+      color: var(--gold-light);
+      border: 1.2px solid rgba(214, 178, 110, 0.8);
+      box-shadow: 0 8px 20px rgba(110, 31, 47, 0.24);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:active {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(110, 31, 47, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 253, 249, 0.9);
+      color: var(--wine);
+      border: 1.2px solid var(--gold);
+      box-shadow: 0 6px 16px rgba(110, 31, 47, 0.08);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:active {
+      transform: translateY(-2px);
+      background: #fffdf9;
+    }
+
+    /* =========================================================================
+       4. OUR STORY — SWIPEABLE ANIMATED ILLUSTRATION CAROUSEL
+       ========================================================================= */
+    .carousel-shell {
+      position: relative;
+      max-width: 410px;
+      margin: 0 auto;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1.5px solid rgba(214, 178, 110, 0.72);
+      background: rgba(255, 253, 249, 0.9);
+      box-shadow: 0 14px 32px rgba(110, 31, 47, 0.12);
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .story-slide {
+      min-width: 100%;
+      padding: 14px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .story-art {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(214, 178, 110, 0.55);
+      margin-bottom: 16px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-art-bg-1 { background: radial-gradient(circle at 50% 45%, #fffdf8 0%, #f9e6e9 65%, #f2d9b8 100%); }
+    .story-art-bg-2 { background: radial-gradient(circle at 50% 40%, #fffaf2 0%, #f4e2c2 70%, #ebd1a4 100%); }
+    .story-art-bg-3 { background: radial-gradient(circle at 50% 45%, #fffdf9 0%, #f7e4e8 60%, #f5dfb9 100%); }
+    .story-art-bg-4 { background: radial-gradient(circle at 50% 50%, #fff9f2 0%, #f3d8de 75%, #e8c987 100%); }
+
+    .story-scene-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Micro-animations inside Our Story SVG scenes */
+    @keyframes svgFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .svg-float { animation: svgFloat 3.6s ease-in-out infinite; }
+
+    @keyframes svgTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .svg-twinkle { animation: svgTwinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-twinkle-2 { animation: svgTwinkle 2.8s ease-in-out 0.9s infinite; transform-box: fill-box; transform-origin: center; }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.65; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .svg-pulse { animation: pulseGlow 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.92; }
+      50% { transform: scaleY(1.14) scaleX(0.92); opacity: 1; }
+    }
+    .svg-flame { animation: flameFlicker 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+
+    /* Quill / Pen writing animation for "A Promise Written in Gold" */
+    @keyframes penWrite {
+      0%   { transform: translate(0px, 0px) rotate(-6deg); }
+      25%  { transform: translate(26px, 2px) rotate(-2deg); }
+      50%  { transform: translate(52px, -1px) rotate(-7deg); }
+      75%  { transform: translate(22px, 14px) rotate(-3deg); }
+      100% { transform: translate(0px, 0px) rotate(-6deg); }
+    }
+    .svg-pen-write { animation: penWrite 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: left bottom; }
+
+    @keyframes inkDraw {
+      0%   { stroke-dashoffset: 120; opacity: 0.25; }
+      45%  { stroke-dashoffset: 0; opacity: 1; }
+      85%  { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 120; opacity: 0.25; }
+    }
+    .svg-ink-line { stroke-dasharray: 120; animation: inkDraw 4.2s ease-in-out infinite; }
+    .svg-ink-line-2 { stroke-dasharray: 120; animation: inkDraw 4.2s ease-in-out 0.7s infinite; }
+
+    /* Heartbeat animation for "Forever Begins December 13" */
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      18%      { transform: scale(1.1); }
+      34%      { transform: scale(1); }
+      52%      { transform: scale(1.07); }
+      70%      { transform: scale(1); }
+    }
+    .svg-heartbeat { animation: heartBeat 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    /* Gentle toran sway for Traditional scene */
+    @keyframes toranSway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50%      { transform: rotate(1.5deg); }
+    }
+    .svg-toran-sway { animation: toranSway 4s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+
+    .story-caption-title {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--wine);
+      margin-bottom: 6px;
+    }
+
+    .story-caption-text {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      max-width: 310px;
+      line-height: 1.55;
+    }
+
+    .carousel-controls {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .carousel-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.2px solid var(--gold);
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--wine);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(110, 31, 47, 0.1);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .carousel-arrow:active {
+      transform: scale(0.94);
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(110, 31, 47, 0.24);
+      cursor: pointer;
+      transition: width 0.28s ease, background-color 0.28s ease;
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      width: 26px;
+      background: var(--wine);
+    }
+
+    /* =========================================================================
+       5. LOCATION — ILLUSTRATED MAP CARD WITH ANIMATED ROUTE & PIN
+       ========================================================================= */
+    .map-card {
+      display: block;
+      text-decoration: none;
+      max-width: 410px;
+      margin: 0 auto 20px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(214, 178, 110, 0.78);
+      background: #fffdf9;
+      box-shadow: 0 14px 30px rgba(110, 31, 47, 0.13);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .map-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(110, 31, 47, 0.18);
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .route-dash {
+      stroke-dasharray: 8 8;
+      animation: routeFlow 1.8s linear infinite;
+    }
+
+    @keyframes routeFlow {
+      to { stroke-dashoffset: -32; }
+    }
+
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinRing 2.1s ease-out infinite;
+    }
+
+    @keyframes pinRing {
+      0% { transform: scale(0.75); opacity: 0.85; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .map-card-footer {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #fffdf9 0%, #fbf0f2 100%);
+      border-top: 1px solid rgba(214, 178, 110, 0.4);
+      text-align: left;
+    }
+
+    .map-venue-label {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .map-venue-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--wine);
+    }
+
+    .map-open-badge {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--wine);
+      background: rgba(214, 178, 110, 0.22);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       6. CLOSING SECTION & TOAST MESSAGE
+       ========================================================================= */
+    #closing {
+      padding-bottom: clamp(68px, 11dvh, 96px);
+    }
+
+    .closing-card {
+      max-width: 410px;
+      margin: 0 auto;
+      padding: 34px 24px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(249, 236, 239, 0.88) 100%);
+      border: 1.5px solid rgba(214, 178, 110, 0.72);
+      box-shadow: 0 14px 32px rgba(110, 31, 47, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .closing-message {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 5.5vw, 1.95rem);
+      font-weight: 600;
+      color: var(--wine);
+      line-height: 1.28;
+    }
+
+    .closing-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .closing-families {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--wine);
+      padding-top: 6px;
+    }
+
+    /* Non-blocking Toast Notification (replaces alert) */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 120;
+      background: var(--wine-dark);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      box-shadow: 0 10px 26px rgba(78, 18, 32, 0.34);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="book-locked">
+
+  <!-- =========================================================================
+       SHARED INLINE SVG SYMBOLS (GANESH JI, DIMENSIONAL ROSE, COUPLE PORTRAIT)
+       ========================================================================= -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff4d6" />
+        <stop offset="45%" stop-color="#dfb76b" />
+        <stop offset="100%" stop-color="#9e712d" />
+      </linearGradient>
+
+      <radialGradient id="roseGradOuter" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#f2b8c4" />
+        <stop offset="55%" stop-color="#c6697d" />
+        <stop offset="100%" stop-color="#7c2739" />
+      </radialGradient>
+
+      <radialGradient id="roseGradInner" cx="45%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#fae0e6" />
+        <stop offset="60%" stop-color="#d78093" />
+        <stop offset="100%" stop-color="#8b2f43" />
+      </radialGradient>
+
+      <!-- Gold Ganesh ji Emblem -->
+      <symbol id="ganesh-emblem" viewBox="0 0 100 100">
+        <!-- Crown / Mukut -->
+        <path d="M50 11 L56 23 L44 23 Z" fill="url(#goldGrad)" />
+        <path d="M39 27 Q50 19 61 27 L58 33 Q50 28 42 33 Z" fill="url(#goldGrad)" />
+        <circle cx="50" cy="9" r="2.6" fill="url(#goldGrad)" />
+        <!-- Ears -->
+        <path d="M35 37 C22 33, 16 46, 23 57 C27 63, 33 60, 35 54 Z" fill="url(#goldGrad)" opacity="0.92" />
+        <path d="M65 37 C78 33, 84 46, 77 57 C73 63, 67 60, 65 54 Z" fill="url(#goldGrad)" opacity="0.92" />
+        <!-- Forehead & Tilak -->
+        <path d="M36 38 C36 28, 64 28, 64 38 C64 46, 59 52, 54 55 C53 62, 56 67, 62 67 C67 67, 69 62, 65 59" fill="none" stroke="url(#goldGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M44 37 Q50 34 56 37" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round" />
+        <circle cx="50" cy="40.5" r="2.1" fill="#6e1f2f" />
+        <!-- Curved Trunk & Belly Silhouette -->
+        <path d="M44 48 C42 59, 43 69, 53 73 C61 76, 71 71, 70 62 C69 57, 63 56, 61 60" fill="none" stroke="url(#goldGrad)" stroke-width="4.4" stroke-linecap="round" />
+        <path d="M35 64 C28 73, 33 85, 50 86 C67 85, 72 73, 65 64" fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round" />
+        <!-- Lotus Base -->
+        <path d="M26 88 Q50 96 74 88" fill="none" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linecap="round" />
+      </symbol>
+
+      <!-- Dimensional Layered 3D Rose -->
+      <symbol id="rose-3d" viewBox="0 0 200 200">
+        <!-- Soft Leaves -->
+        <ellipse cx="46" cy="148" rx="34" ry="15" transform="rotate(-32 46 148)" fill="#5c7842" opacity="0.88" />
+        <ellipse cx="152" cy="144" rx="32" ry="14" transform="rotate(28 152 144)" fill="#6a884d" opacity="0.85" />
+        <ellipse cx="150" cy="54" rx="28" ry="12" transform="rotate(-35 150 54)" fill="#5c7842" opacity="0.8" />
+        <!-- Outer Petals -->
+        <circle cx="100" cy="64" r="42" fill="url(#roseGradOuter)" />
+        <circle cx="136" cy="96" r="40" fill="url(#roseGradOuter)" />
+        <circle cx="118" cy="134" r="40" fill="url(#roseGradOuter)" />
+        <circle cx="74" cy="130" r="41" fill="url(#roseGradOuter)" />
+        <circle cx="62" cy="88" r="40" fill="url(#roseGradOuter)" />
+        <!-- Mid Petals -->
+        <circle cx="100" cy="80" r="30" fill="url(#roseGradInner)" />
+        <circle cx="122" cy="102" r="28" fill="url(#roseGradInner)" />
+        <circle cx="96" cy="120" r="29" fill="url(#roseGradInner)" />
+        <circle cx="78" cy="98" r="28" fill="url(#roseGradInner)" />
+        <!-- Inner Wine Swirl -->
+        <circle cx="100" cy="96" r="19" fill="#6e1f2f" opacity="0.92" />
+        <path d="M91 94 C92 86, 108 86, 109 96 C109 104, 96 106, 94 98 C93 94, 102 92, 103 97" fill="none" stroke="#f4e2b8" stroke-width="1.6" stroke-linecap="round" opacity="0.78" />
+      </symbol>
+
+      <!-- Bespoke Couple Portrait Matching Reference Image
+           (Groom in Green/Orange/Red Pagdi & Cream Sherwani, Bride in Green & Orange Silk Saree, Floral Wreath) -->
+      <symbol id="couple-portrait-ref" viewBox="0 0 260 260">
+        <defs>
+          <linearGradient id="sherwaniGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f6e3ba" />
+            <stop offset="55%" stop-color="#e5c185" />
+            <stop offset="100%" stop-color="#c99b59" />
+          </linearGradient>
+          <linearGradient id="sareeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f7b029" />
+            <stop offset="55%" stop-color="#e67e22" />
+            <stop offset="100%" stop-color="#c0392b" />
+          </linearGradient>
+          <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffd7c0" />
+            <stop offset="100%" stop-color="#f2b294" />
+          </linearGradient>
+          <linearGradient id="turbanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7c9a32" />
+            <stop offset="45%" stop-color="#e88a25" />
+            <stop offset="100%" stop-color="#b72b28" />
+          </linearGradient>
+        </defs>
+
+        <!-- Warm Aura Behind Couple -->
+        <circle cx="130" cy="128" r="118" fill="#fffaf3" />
+        <circle cx="130" cy="128" r="104" fill="url(#goldGrad)" opacity="0.14" />
+
+        <!-- ==================== GROOM (LEFT) ==================== -->
+        <!-- Sherwani Torso & Shoulders -->
+        <path d="M26 230 C26 166, 48 136, 94 134 C122 134, 140 148, 146 172 L146 230 Z" fill="url(#sherwaniGrad)" stroke="#9e6d3b" stroke-width="1.8" />
+        <!-- Sherwani Collar & Placket -->
+        <path d="M74 134 C82 146, 108 146, 114 134 L112 126 C100 132, 86 132, 76 126 Z" fill="#d96b27" stroke="#9e3e1c" stroke-width="1.3" />
+        <line x1="96" y1="145" x2="98" y2="218" stroke="#b96d35" stroke-width="2" />
+        <!-- Groom Layered Pearl & Emerald Mala -->
+        <path d="M72 136 C68 175, 76 205, 84 222" fill="none" stroke="#4f6d3a" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M77 137 C78 166, 94 184, 108 174 C116 168, 118 152, 114 136" fill="none" stroke="#fff4d6" stroke-width="3" stroke-linecap="round" />
+        <path d="M81 138 C84 159, 96 171, 106 164 C112 159, 113 148, 111 137" fill="none" stroke="#d6b26e" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Groom Neck & Face -->
+        <rect x="82" y="114" width="25" height="20" rx="8" fill="#e9a98a" />
+        <ellipse cx="95" cy="92" rx="26" ry="31" fill="url(#skinGrad)" stroke="#a35b43" stroke-width="1.5" />
+        <!-- Groom Ear -->
+        <ellipse cx="69" cy="96" rx="4.5" ry="7.5" fill="#f3b699" stroke="#a35b43" stroke-width="1.2" />
+        <!-- Groom Hair -->
+        <path d="M69 84 C70 64, 118 64, 121 86 C113 79, 100 79, 92 75 C84 82, 75 82, 69 84 Z" fill="#2b1915" />
+        <!-- Groom Red Tilak -->
+        <circle cx="96" cy="81" r="2.2" fill="#c02828" />
+        <!-- Groom Brows, Eyes, Nose, Smile -->
+        <path d="M77 85 Q84 82 90 85" fill="none" stroke="#2b1915" stroke-width="2.1" stroke-linecap="round" />
+        <path d="M101 85 Q108 82 115 85" fill="none" stroke="#2b1915" stroke-width="2.1" stroke-linecap="round" />
+        <ellipse cx="84" cy="91" rx="3.4" ry="2.4" fill="#2b1915" />
+        <ellipse cx="107" cy="91" rx="3.4" ry="2.4" fill="#2b1915" />
+        <circle cx="85" cy="90.3" r="0.9" fill="#ffffff" />
+        <circle cx="108" cy="90.3" r="0.9" fill="#ffffff" />
+        <path d="M96 93 L95 101 Q97 103 99 101" fill="none" stroke="#b97257" stroke-width="1.3" stroke-linecap="round" />
+        <path d="M88 108 Q96 113 104 108" fill="none" stroke="#b45a46" stroke-width="1.8" stroke-linecap="round" />
+
+        <!-- Groom Festive Pagdi / Turban with Fan Kalgi -->
+        <path d="M103 44 L99 17 C113 16, 127 24, 134 36 L112 50 Z" fill="#e88a25" stroke="#9d3c1a" stroke-width="1.4" />
+        <path d="M106 43 L109 19 M110 45 L120 24 M113 47 L128 31" stroke="#b72b28" stroke-width="1.3" opacity="0.7" />
+        <path d="M62 84 C55 56, 75 34, 102 36 C122 38, 130 56, 123 80 C108 68, 82 68, 62 84 Z" fill="url(#turbanGrad)" stroke="#8c2d1f" stroke-width="1.6" />
+        <path d="M62 72 Q93 52 124 68" fill="none" stroke="#f7e2a8" stroke-width="2.4" />
+        <path d="M66 60 Q95 45 121 56" fill="none" stroke="#c02828" stroke-width="3" />
+        <path d="M62 80 Q94 61 123 76" fill="none" stroke="#7c9a32" stroke-width="3" />
+        <circle cx="106" cy="44" r="7.5" fill="#f7e2a8" stroke="#b72b28" stroke-width="2" />
+        <circle cx="106" cy="44" r="3" fill="#c02828" />
+
+        <!-- ==================== BRIDE (RIGHT) ==================== -->
+        <!-- Red-Orange Dupatta / Veil Behind Head -->
+        <path d="M126 114 C126 76, 178 68, 196 108 L214 196 L124 196 Z" fill="#e67e22" stroke="#9e361c" stroke-width="1.6" />
+        <path d="M132 108 C134 80, 176 74, 192 108 L206 184" fill="none" stroke="#f7d68d" stroke-width="2" />
+
+        <!-- Bride Saree Torso (Green Blouse + Orange-Gold Pallu + Red Sleeves) -->
+        <path d="M114 228 C116 176, 134 156, 166 156 C198 156, 218 176, 222 228 Z" fill="#6b8e23" stroke="#455f16" stroke-width="1.5" />
+        <path d="M196 164 C212 172, 222 192, 224 218 L194 218 Z" fill="#c02828" />
+        <path d="M126 228 L186 156 L216 164 L168 228 Z" fill="url(#sareeGrad)" stroke="#9e361c" stroke-width="1.3" />
+        <path d="M134 228 L192 158 M160 228 L210 163" stroke="#f7e2a8" stroke-width="2.2" />
+
+        <!-- Bride Flowing Wavy Hair (Left Shoulder) -->
+        <path d="M134 106 C118 124, 128 148, 114 170 C104 188, 114 210, 126 224 L148 214 C140 194, 152 172, 144 150 Z" fill="#2b1714" />
+
+        <!-- Bride Neck & Layered Gold Necklaces -->
+        <rect x="150" y="135" width="22" height="22" rx="8" fill="#e9a98a" />
+        <path d="M144 152 Q161 164 178 152" fill="none" stroke="#f5d996" stroke-width="3.6" stroke-linecap="round" />
+        <path d="M141 159 Q161 178 181 159" fill="none" stroke="#d6b26e" stroke-width="3.2" stroke-linecap="round" />
+        <circle cx="161" cy="171" r="3.2" fill="#c02828" stroke="#f5d996" stroke-width="1.2" />
+
+        <!-- Bride Face -->
+        <ellipse cx="161" cy="116" rx="24" ry="28" fill="url(#skinGrad)" stroke="#a35b43" stroke-width="1.5" />
+        <path d="M136 112 C136 82, 186 82, 186 112 C178 100, 170 96, 161 95 C152 96, 144 100, 136 112 Z" fill="#2b1714" />
+        <!-- Gold Maang Tikka & Matha Patti -->
+        <path d="M138 104 Q150 100 161 92 Q172 100 184 104" fill="none" stroke="#f5d996" stroke-width="2.2" />
+        <line x1="161" y1="84" x2="161" y2="96" stroke="#f5d996" stroke-width="2.2" />
+        <circle cx="161" cy="99" r="5.2" fill="#f5d996" stroke="#b8782b" stroke-width="1.2" />
+        <circle cx="161" cy="99" r="2" fill="#c02828" />
+        <!-- Bride Bindi -->
+        <circle cx="161" cy="109" r="1.9" fill="#c02828" />
+        <!-- Bride Eyes, Brows, Nose, Gentle Smile -->
+        <path d="M144 111 Q150 108 156 111" fill="none" stroke="#2b1714" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M166 111 Q172 108 178 111" fill="none" stroke="#2b1714" stroke-width="1.8" stroke-linecap="round" />
+        <ellipse cx="150" cy="117" rx="3.4" ry="2.3" fill="#2b1714" />
+        <ellipse cx="172" cy="117" rx="3.4" ry="2.3" fill="#2b1714" />
+        <circle cx="151" cy="116.3" r="0.9" fill="#ffffff" />
+        <circle cx="173" cy="116.3" r="0.9" fill="#ffffff" />
+        <path d="M161 119 L160 125 Q161.5 127 163 125" fill="none" stroke="#b97257" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M154 132 Q161 136 168 132" fill="none" stroke="#c04d46" stroke-width="1.8" stroke-linecap="round" />
+        <!-- Gold Jhumka Earrings -->
+        <path d="M135 124 L142 124 L145 135 L132 135 Z" fill="#f5d996" stroke="#b8782b" stroke-width="1.2" />
+        <path d="M180 124 L187 124 L190 135 L177 135 Z" fill="#f5d996" stroke="#b8782b" stroke-width="1.2" />
+
+        <!-- Bride Clasped Hands & Red/Gold Bangles -->
+        <ellipse cx="144" cy="204" rx="16" ry="11" fill="url(#skinGrad)" stroke="#a35b43" stroke-width="1.4" />
+        <path d="M120 212 C122 204, 128 204, 130 214" fill="none" stroke="#c02828" stroke-width="4" stroke-linecap="round" />
+        <path d="M124 212 C126 204, 131 204, 133 214" fill="none" stroke="#f5d996" stroke-width="2" stroke-linecap="round" />
+        <path d="M160 212 C162 204, 168 204, 170 214" fill="none" stroke="#c02828" stroke-width="4" stroke-linecap="round" />
+        <path d="M164 212 C166 204, 171 204, 173 214" fill="none" stroke="#f5d996" stroke-width="2" stroke-linecap="round" />
+
+        <!-- ==================== BOTTOM FLORAL WREATH (LEAVES + CORAL & PEACH ROSES) ==================== -->
+        <g fill="#5f7b3a" stroke="#425826" stroke-width="0.9">
+          <ellipse cx="46" cy="212" rx="16" ry="7" transform="rotate(24 46 212)" />
+          <ellipse cx="66" cy="224" rx="18" ry="8" transform="rotate(14 66 224)" />
+          <ellipse cx="94" cy="234" rx="18" ry="8" transform="rotate(8 94 234)" />
+          <ellipse cx="214" cy="212" rx="16" ry="7" transform="rotate(-24 214 212)" />
+          <ellipse cx="194" cy="224" rx="18" ry="8" transform="rotate(-14 194 224)" />
+          <ellipse cx="166" cy="234" rx="18" ry="8" transform="rotate(-8 166 234)" />
+        </g>
+        <g fill="#7fa04f">
+          <ellipse cx="56" cy="204" rx="12" ry="5.5" transform="rotate(36 56 204)" />
+          <ellipse cx="204" cy="204" rx="12" ry="5.5" transform="rotate(-36 204 204)" />
+          <ellipse cx="130" cy="242" rx="10" ry="6" />
+        </g>
+        <circle cx="96" cy="232" r="11" fill="#ef6b73" />
+        <circle cx="96" cy="232" r="6" fill="#d94555" />
+        <circle cx="164" cy="232" r="11" fill="#ef6b73" />
+        <circle cx="164" cy="232" r="6" fill="#d94555" />
+        <circle cx="130" cy="232" r="14" fill="#fbd1a2" />
+        <circle cx="130" cy="232" r="8.5" fill="#f3a683" />
+        <circle cx="130" cy="232" r="4" fill="#e77f67" />
+        <circle cx="48" cy="206" r="7.5" fill="#fbd1a2" />
+        <circle cx="212" cy="206" r="7.5" fill="#fbd1a2" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =========================================================================
+       1. OPENING 3D WINE-VELVET BOOK OVERLAY
+       ========================================================================= -->
+  <section id="book-intro" aria-label="Engagement Invitation Cover">
+    <!-- Parallax Roses Behind & In Front -->
+    <svg class="intro-rose back-1" data-depth="12" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+    <svg class="intro-rose back-2" data-depth="15" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+    <svg class="intro-rose front-1" data-depth="24" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+    <svg class="intro-rose front-2" data-depth="20" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+
+    <!-- 3D Book -->
+    <div class="book-stage" id="book-3d" role="button" tabindex="0" aria-label="Tap the book to open the invitation">
+      <div class="book-shadow"></div>
+      <div class="book-spine"></div>
+
+      <!-- Inside First Page Preview -->
+      <div class="book-inside-page">
+        <div class="inside-frame">
+          <svg width="36" height="36" aria-hidden="true"><use href="#ganesh-emblem" /></svg>
+          <div class="inside-names">Rakesh &amp; Navya</div>
+          <div class="inside-date">December 13, 2026</div>
+        </div>
+      </div>
+
+      <!-- Swinging Wine-Velvet Cover -->
+      <div class="book-cover">
+        <div class="book-cover-front">
+          <div class="cover-border-outer">
+            <div class="cover-border-inner">
+              <span class="cover-corner tl"></span>
+              <span class="cover-corner tr"></span>
+              <span class="cover-corner bl"></span>
+              <span class="cover-corner br"></span>
+
+              <div class="cover-ganesh-wrap">
+                <svg width="52" height="52" aria-hidden="true"><use href="#ganesh-emblem" /></svg>
+              </div>
+              <p class="cover-subtitle">Engagement Invitation</p>
+              <div class="cover-monogram">R &amp; N</div>
+              <div class="cover-divider"></div>
+              <p class="cover-date">13 &middot; 12 &middot; 2026</p>
+            </div>
+          </div>
+        </div>
+        <div class="book-cover-back"></div>
+      </div>
+    </div>
+
+    <!-- Loader & Tap Prompt -->
+    <div class="intro-status">
+      <div class="loader-wrap" id="intro-loader">
+        <span class="loader-spinner" aria-hidden="true"></span>
+        <span>Preparing Invitation&hellip;</span>
+      </div>
+      <button type="button" class="tap-prompt" id="tap-prompt">
+        <span>Tap the book to open</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PERSISTENT BACKGROUND DECOR (PETALS, CORNER ROSES, MARIGOLD STRINGS)
+       ========================================================================= -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <svg class="corner-rose tl" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+  <svg class="corner-rose tr" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+  <svg class="corner-rose bl" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+  <svg class="corner-rose br" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+
+  <!-- Gently Swinging Marigold Strings -->
+  <div class="marigold-garland" aria-hidden="true">
+    <svg class="marigold-string" viewBox="0 0 24 115" height="106">
+      <line x1="12" y1="0" x2="12" y2="102" stroke="#5b7a3d" stroke-width="1.6" />
+      <circle cx="12" cy="18" r="7.5" fill="#f39c12" />
+      <circle cx="12" cy="36" r="7.5" fill="#e67e22" />
+      <circle cx="12" cy="54" r="7.5" fill="#f5b041" />
+      <circle cx="12" cy="72" r="7.5" fill="#e67e22" />
+      <circle cx="12" cy="90" r="7.5" fill="#f39c12" />
+      <circle cx="12" cy="104" r="4" fill="#6e1f2f" />
+    </svg>
+    <svg class="marigold-string" viewBox="0 0 24 100" height="86">
+      <line x1="12" y1="0" x2="12" y2="86" stroke="#5b7a3d" stroke-width="1.6" />
+      <circle cx="12" cy="18" r="7" fill="#e67e22" />
+      <circle cx="12" cy="36" r="7" fill="#f5b041" />
+      <circle cx="12" cy="54" r="7" fill="#f39c12" />
+      <circle cx="12" cy="72" r="7" fill="#e67e22" />
+      <circle cx="12" cy="88" r="3.8" fill="#6e1f2f" />
+    </svg>
+    <svg class="marigold-string" viewBox="0 0 24 85" height="72">
+      <line x1="12" y1="0" x2="12" y2="70" stroke="#5b7a3d" stroke-width="1.6" />
+      <circle cx="12" cy="18" r="6.8" fill="#f5b041" />
+      <circle cx="12" cy="36" r="6.8" fill="#e67e22" />
+      <circle cx="12" cy="54" r="6.8" fill="#f39c12" />
+      <circle cx="12" cy="70" r="3.6" fill="#6e1f2f" />
+    </svg>
+    <svg class="marigold-string" viewBox="0 0 24 100" height="86">
+      <line x1="12" y1="0" x2="12" y2="86" stroke="#5b7a3d" stroke-width="1.6" />
+      <circle cx="12" cy="18" r="7" fill="#f39c12" />
+      <circle cx="12" cy="36" r="7" fill="#e67e22" />
+      <circle cx="12" cy="54" r="7" fill="#f5b041" />
+      <circle cx="12" cy="72" r="7" fill="#e67e22" />
+      <circle cx="12" cy="88" r="3.8" fill="#6e1f2f" />
+    </svg>
+    <svg class="marigold-string" viewBox="0 0 24 115" height="106">
+      <line x1="12" y1="0" x2="12" y2="102" stroke="#5b7a3d" stroke-width="1.6" />
+      <circle cx="12" cy="18" r="7.5" fill="#e67e22" />
+      <circle cx="12" cy="36" r="7.5" fill="#f39c12" />
+      <circle cx="12" cy="54" r="7.5" fill="#e67e22" />
+      <circle cx="12" cy="72" r="7.5" fill="#f5b041" />
+      <circle cx="12" cy="90" r="7.5" fill="#f39c12" />
+      <circle cx="12" cy="104" r="4" fill="#6e1f2f" />
+    </svg>
+  </div>
+
+  <!-- =========================================================================
+       MAIN CONTINUOUS INVITATION CONTENT
+       ========================================================================= -->
+  <main>
+
+    <!-- 2. FIRST PAGE (HERO) — EXACTLY ONE PHONE SCREEN HIGH (100dvh) -->
+    <section id="hero" aria-label="Couple Introduction">
+      <div class="hero-inner">
+        <div class="ganesh-medallion">
+          <svg width="40" height="40" aria-hidden="true"><use href="#ganesh-emblem" /></svg>
+        </div>
+
+        <!-- Animated Couple Portrait in Gold Circle Below Ganesh ji -->
+        <div class="hero-couple-frame couple-photo-wrap" aria-label="Rakesh Ganji and Navya Sri Bollam Illustration">
+          <img
+            class="couple-photo-img"
+            src="https://i.pinimg.com/736x/70/e0/3a/70e03adb8885462ddc95dd584c5541db.jpg"
+            alt="Rakesh Ganji and Navya Sri Bollam in traditional engagement attire"
+            onerror="this.parentElement.classList.add('use-fallback')"
+          />
+          <svg class="hero-couple-svg couple-photo-fallback" viewBox="0 0 260 260" role="img" aria-label="Rakesh and Navya in traditional engagement attire">
+            <use href="#couple-portrait-ref" />
+          </svg>
+        </div>
+
+        <p class="hero-kicker">Together With Their Families</p>
+
+        <div>
+          <h1 class="hero-name">Rakesh Ganji</h1>
+          <p class="hero-parents">Son of <strong>Rajendra Prasad &amp; Sarala</strong></p>
+        </div>
+
+        <div class="hero-amp" aria-hidden="true">&amp;</div>
+
+        <div>
+          <h2 class="hero-name">Navya Sri Bollam</h2>
+          <p class="hero-parents">Daughter of <strong>Anilkumar &amp; Sunitha</strong></p>
+        </div>
+
+        <p class="hero-invite-line">
+          Joyfully invite you to grace &amp; bless the auspicious occasion of our Engagement Ceremony
+        </p>
+      </div>
+
+      <a href="#save-the-date" class="scroll-cue" aria-label="Scroll down to Save the Date">
+        <span>Scroll</span>
+        <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- 3. SAVE THE DATE — INTERACTIVE UNROLLING SCROLL, COUNTDOWN & CALENDAR -->
+    <section id="save-the-date" class="section-block" aria-labelledby="std-heading">
+      <p class="section-eyebrow">Auspicious Muhurtham</p>
+      <h2 id="std-heading" class="section-title">Save the Date</h2>
+      <div class="gold-flourish" aria-hidden="true"><span class="gold-diamond"></span></div>
+
+      <!-- Interactive Golden Rod + Rolled Scroll + Tassel -->
+      <div class="scroll-stage" id="scroll-stage">
+        <div class="burst-layer" id="burst-layer" aria-hidden="true"></div>
+        <div class="scroll-rod"></div>
+
+        <div class="scroll-paper-wrapper" id="scroll-paper" aria-expanded="false">
+          <div class="scroll-paper-inner" id="scroll-paper-inner">
+            <div class="scroll-gold-frame">
+              <svg class="scroll-rose-corner tl" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+              <svg class="scroll-rose-corner tr" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+              <svg class="scroll-rose-corner bl" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+              <svg class="scroll-rose-corner br" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-3d" /></svg>
+
+              <svg width="38" height="38" aria-hidden="true"><use href="#ganesh-emblem" /></svg>
+              <p class="scroll-date-label">Engagement Ceremony</p>
+              <p class="scroll-date-main">Sunday, December 13, 2026</p>
+              <p class="scroll-date-sub">10:45 AM Onwards</p>
+              <p class="scroll-date-note">Followed by celebratory lunch &amp; blessings</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-bottom-rod"></div>
+
+        <!-- Draggable / Tappable Tassel Handle -->
+        <div class="tassel-handle" id="tassel-handle" role="button" tabindex="0" aria-label="Pull or tap tassel to unroll Save the Date scroll">
+          <div class="tassel-cord"></div>
+          <div class="tassel-knot"></div>
+          <div class="tassel-fringe"></div>
+          <div class="tassel-hint" id="tassel-hint">
+            <span class="finger-guide" aria-hidden="true">&#128071;</span>
+            <span>Pull or tap tassel</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Countdown Timer -->
+      <div class="countdown-grid" role="timer" aria-live="polite" aria-label="Countdown to engagement ceremony">
+        <div class="countdown-card">
+          <div class="countdown-value" id="cd-days">00</div>
+          <div class="countdown-label">Days</div>
+        </div>
+        <div class="countdown-card">
+          <div class="countdown-value" id="cd-hours">00</div>
+          <div class="countdown-label">Hrs</div>
+        </div>
+        <div class="countdown-card">
+          <div class="countdown-value" id="cd-mins">00</div>
+          <div class="countdown-label">Min</div>
+        </div>
+        <div class="countdown-card">
+          <div class="countdown-value" id="cd-secs">00</div>
+          <div class="countdown-label">Sec</div>
+        </div>
+      </div>
+
+      <!-- Add to Calendar Button (.ics download) -->
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="add-calendar-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Add to Calendar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. OUR STORY — SWIPEABLE ANIMATED ILLUSTRATION CAROUSEL -->
+    <section id="our-story" class="section-block" aria-labelledby="story-heading">
+      <p class="section-eyebrow">A Beautiful Beginning</p>
+      <h2 id="story-heading" class="section-title">Our Story</h2>
+      <div class="gold-flourish" aria-hidden="true"><span class="gold-diamond"></span></div>
+
+      <div class="carousel-shell">
+        <div class="carousel-viewport" id="carousel-viewport">
+          <div class="carousel-track" id="carousel-track">
+
+            <!-- Slide 1: Two Hearts, One Journey — Referenced Couple Illustration -->
+            <article class="story-slide">
+              <div class="story-art story-art-bg-1" style="padding: 12px;">
+                <img
+                  class="couple-photo-img svg-float"
+                  src="https://i.pinimg.com/736x/70/e0/3a/70e03adb8885462ddc95dd584c5541db.jpg"
+                  alt="Rakesh and Navya — Two Hearts, One Journey"
+                />
+              </div>
+              <h3 class="story-caption-title">Two Hearts, One Journey</h3>
+              <p class="story-caption-text">A warm hello, gentle smiles, and the quiet feeling that something truly special had started.</p>
+            </article>
+
+            <!-- Slide 2: A Promise Written in Gold — Writing on an Invitation Card -->
+            <article class="story-slide">
+              <div class="story-art story-art-bg-2">
+                <svg class="story-scene-svg" viewBox="0 0 400 300" role="img" aria-label="Writing a promise in gold on an invitation card">
+                  <!-- Soft Desk Shadow -->
+                  <ellipse cx="200" cy="248" rx="135" ry="18" fill="#8d3043" opacity="0.12" />
+                  <!-- Open Envelope Flap Behind Card -->
+                  <path d="M88 94 L200 38 L312 94 L312 224 L88 224 Z" fill="#eed6d9" stroke="#d6b26e" stroke-width="1.6" />
+                  <!-- Ivory & Gold Invitation Card -->
+                  <rect x="102" y="64" width="196" height="176" rx="10" fill="#fffdf8" stroke="#d6b26e" stroke-width="2.2" />
+                  <rect x="112" y="74" width="176" height="156" rx="6" fill="none" stroke="#d6b26e" stroke-width="1" stroke-dasharray="4 3" opacity="0.75" />
+                  <!-- Small Gold Heart Crest at Top of Card -->
+                  <path d="M200 96 C197 91, 190 92, 190 98 C190 103, 200 110, 200 110 C200 110, 210 103, 210 98 C210 92, 203 91, 200 96 Z" fill="#6e1f2f" />
+                  <!-- Animated Handwritten Gold Lines on Card -->
+                  <path class="svg-ink-line" d="M138 132 Q165 124 195 132 T258 130" fill="none" stroke="#b88c46" stroke-width="2.6" stroke-linecap="round" />
+                  <path class="svg-ink-line-2" d="M144 154 Q178 147 212 154 T252 152" fill="none" stroke="#d6b26e" stroke-width="2.4" stroke-linecap="round" />
+                  <path class="svg-ink-line" d="M158 176 Q192 170 238 176" fill="none" stroke="#b88c46" stroke-width="2.2" stroke-linecap="round" />
+                  <!-- Card Signature -->
+                  <text x="200" y="210" text-anchor="middle" fill="#6e1f2f" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="14">R &amp; N</text>
+
+                  <!-- Animated Gold Fountain Pen Writing on the Card -->
+                  <g class="svg-pen-write">
+                    <!-- Pen Body -->
+                    <path d="M206 146 L278 72 C284 66, 294 76, 288 82 L216 156 Z" fill="#6e1f2f" stroke="#d6b26e" stroke-width="1.6" />
+                    <!-- Gold Band -->
+                    <line x1="258" y1="92" x2="268" y2="102" stroke="#f7e7c0" stroke-width="3.2" />
+                    <!-- Gold Nib -->
+                    <polygon points="206,146 216,156 196,162" fill="url(#goldGrad)" stroke="#9e712d" stroke-width="1" />
+                    <!-- Ink Sparkle at Nib Tip -->
+                    <circle cx="195" cy="162" r="3.5" fill="#f5b041" class="svg-twinkle" />
+                  </g>
+                </svg>
+              </div>
+              <h3 class="story-caption-title">A Promise Written in Gold</h3>
+              <p class="story-caption-text">Endless laughter, shared dreams, and effortless comfort that turned moments into cherished memories.</p>
+            </article>
+
+            <!-- Slide 3: Blessed by Family & Tradition — Animated Traditional Kalash, Toran & Diyas -->
+            <article class="story-slide">
+              <div class="story-art story-art-bg-3">
+                <svg class="story-scene-svg" viewBox="0 0 400 300" role="img" aria-label="Traditional Indian Kalash, marigold toran, and glowing diyas">
+                  <!-- Soft Ornamental Halo -->
+                  <circle cx="200" cy="166" r="90" fill="#fffdf8" stroke="#d6b26e" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.82" />
+                  <!-- Gently Swaying Marigold & Mango Leaf Toran -->
+                  <g class="svg-toran-sway">
+                    <path d="M20 18 Q200 66 380 18" fill="none" stroke="#4f6d3a" stroke-width="3.6" />
+                    <!-- Mango Leaves -->
+                    <g fill="#5f7b3a">
+                      <ellipse cx="76" cy="34" rx="6" ry="14" transform="rotate(-12 76 34)" />
+                      <ellipse cx="126" cy="44" rx="6" ry="14" transform="rotate(-6 126 44)" />
+                      <ellipse cx="176" cy="50" rx="6" ry="14" />
+                      <ellipse cx="224" cy="50" rx="6" ry="14" />
+                      <ellipse cx="274" cy="44" rx="6" ry="14" transform="rotate(6 274 44)" />
+                      <ellipse cx="324" cy="34" rx="6" ry="14" transform="rotate(12 324 34)" />
+                    </g>
+                    <!-- Marigold Blossoms -->
+                    <g fill="#f39c12">
+                      <circle cx="54" cy="26" r="8.5" />
+                      <circle cx="102" cy="36" r="9" fill="#e67e22" />
+                      <circle cx="152" cy="42" r="9" />
+                      <circle cx="200" cy="44" r="10" fill="#e67e22" />
+                      <circle cx="248" cy="42" r="9" />
+                      <circle cx="298" cy="36" r="9" fill="#e67e22" />
+                      <circle cx="346" cy="26" r="8.5" />
+                    </g>
+                  </g>
+
+                  <!-- Sacred Traditional Kalash (Center) -->
+                  <g class="svg-float">
+                    <!-- Rangoli / Pedestal Base -->
+                    <ellipse cx="200" cy="242" rx="62" ry="12" fill="#e8c987" opacity="0.55" />
+                    <ellipse cx="200" cy="240" rx="46" ry="8" fill="#6e1f2f" opacity="0.2" />
+                    <!-- Mango Leaves Emerging from Kalash -->
+                    <ellipse cx="164" cy="126" rx="10" ry="24" transform="rotate(-38 164 126)" fill="#5f7b3a" stroke="#3f5724" stroke-width="1.2" />
+                    <ellipse cx="180" cy="116" rx="10" ry="25" transform="rotate(-18 180 116)" fill="#739447" stroke="#3f5724" stroke-width="1.2" />
+                    <ellipse cx="220" cy="116" rx="10" ry="25" transform="rotate(18 220 116)" fill="#739447" stroke="#3f5724" stroke-width="1.2" />
+                    <ellipse cx="236" cy="126" rx="10" ry="24" transform="rotate(38 236 126)" fill="#5f7b3a" stroke="#3f5724" stroke-width="1.2" />
+                    <!-- Sacred Coconut on Top -->
+                    <ellipse cx="200" cy="120" rx="22" ry="26" fill="#8b4d2b" stroke="#5c2f16" stroke-width="1.6" />
+                    <path d="M188 106 Q200 116 212 106" fill="none" stroke="#c02828" stroke-width="2.2" />
+                    <circle cx="200" cy="118" r="3" fill="#f5b041" />
+                    <!-- Brass Kalash Pot -->
+                    <path d="M170 144 C170 136, 230 136, 230 144 L222 154 C246 170, 246 218, 224 236 L176 236 C154 218, 154 170, 178 154 Z" fill="url(#goldGrad)" stroke="#9e6d24" stroke-width="2" />
+                    <!-- Sacred Red Mouli Thread & Tilak Band -->
+                    <path d="M174 156 Q200 163 226 156" fill="none" stroke="#c02828" stroke-width="4" />
+                    <path d="M164 196 Q200 206 236 196" fill="none" stroke="#6e1f2f" stroke-width="2" opacity="0.7" />
+                    <!-- Central Sacred Lotus Motif on Kalash -->
+                    <circle cx="200" cy="184" r="11" fill="#6e1f2f" opacity="0.9" />
+                    <circle cx="200" cy="184" r="5" fill="#f7e7c0" />
+                  </g>
+
+                  <!-- Left Glowing Brass Diya -->
+                  <g transform="translate(52, 214)">
+                    <path d="M6 26 C6 42, 46 42, 46 26 Z" fill="#b8782b" stroke="#6e1f2f" stroke-width="1.5" />
+                    <ellipse cx="26" cy="26" rx="20" ry="5" fill="#d6b26e" />
+                    <path d="M26 2 C34 14, 34 22, 26 25 C18 22, 18 14, 26 2 Z" fill="#f39c12" class="svg-flame" />
+                    <path d="M26 10 C30 16, 30 22, 26 24 C22 22, 22 16, 26 10 Z" fill="#fff4b8" class="svg-flame" />
+                  </g>
+
+                  <!-- Right Glowing Brass Diya -->
+                  <g transform="translate(296, 214)">
+                    <path d="M6 26 C6 42, 46 42, 46 26 Z" fill="#b8782b" stroke="#6e1f2f" stroke-width="1.5" />
+                    <ellipse cx="26" cy="26" rx="20" ry="5" fill="#d6b26e" />
+                    <path d="M26 2 C34 14, 34 22, 26 25 C18 22, 18 14, 26 2 Z" fill="#f39c12" class="svg-flame" />
+                    <path d="M26 10 C30 16, 30 22, 26 24 C22 22, 22 16, 26 10 Z" fill="#fff4b8" class="svg-flame" />
+                  </g>
+                </svg>
+              </div>
+              <h3 class="story-caption-title">Blessed by Family &amp; Tradition</h3>
+              <p class="story-caption-text">With the love, warmth, and blessings of the Ganji &amp; Bollam families, two hearts found their home.</p>
+            </article>
+
+            <!-- Slide 4: Forever Begins December 13 — Clean Animated Heart Symbol Only -->
+            <article class="story-slide">
+              <div class="story-art story-art-bg-4">
+                <svg class="story-scene-svg" viewBox="0 0 400 300" role="img" aria-label="Heart symbol">
+                  <g class="svg-heartbeat">
+                    <path
+                      d="M200 116 C182 82, 128 84, 128 132 C128 176, 200 222, 200 222 C200 222, 272 176, 272 132 C272 84, 218 82, 200 116 Z"
+                      fill="#6e1f2f"
+                      stroke="url(#goldGrad)"
+                      stroke-width="4"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <h3 class="story-caption-title">Forever Begins December 13</h3>
+              <p class="story-caption-text">Ready to exchange rings and begin our most joyful chapter surrounded by everyone we love.</p>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Prev / Dots / Next Controls -->
+        <div class="carousel-controls">
+          <button type="button" class="carousel-arrow" id="story-prev" aria-label="Previous story card">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="carousel-dots" id="story-dots" role="tablist" aria-label="Story slide pagination">
+            <button type="button" class="carousel-dot active" data-index="0" aria-label="Go to slide 1"></button>
+            <button type="button" class="carousel-dot" data-index="1" aria-label="Go to slide 2"></button>
+            <button type="button" class="carousel-dot" data-index="2" aria-label="Go to slide 3"></button>
+            <button type="button" class="carousel-dot" data-index="3" aria-label="Go to slide 4"></button>
+          </div>
+          <button type="button" class="carousel-arrow" id="story-next" aria-label="Next story card">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOCATION — ILLUSTRATED MAP CARD WITH ANIMATED ROUTE & PIN -->
+    <section id="location" class="section-block" aria-labelledby="loc-heading">
+      <p class="section-eyebrow">Join Us At The Venue</p>
+      <h2 id="loc-heading" class="section-title">Location</h2>
+      <div class="gold-flourish" aria-hidden="true"><span class="gold-diamond"></span></div>
+
+      <a class="map-card" href="https://share.google/YzW29LJHp0cUBjqzn" target="_blank" rel="noopener noreferrer" aria-label="Open engagement venue in Google Maps">
+        <svg class="map-svg" viewBox="0 0 420 230" role="img" aria-label="Illustrated map with animated route to the engagement venue">
+          <!-- Warm Parchment Map Base -->
+          <rect width="420" height="230" fill="#fbf3e6" />
+          <!-- Soft Parks & Water Features -->
+          <path d="M0 155 Q70 135 125 180 T240 230 L0 230 Z" fill="#e8efde" opacity="0.85" />
+          <ellipse cx="350" cy="52" rx="64" ry="34" fill="#e8efde" opacity="0.8" />
+          <path d="M290 190 Q355 162 420 192 L420 230 L270 230 Z" fill="#e5eef4" opacity="0.75" />
+          <!-- Subtle City Grid Roads -->
+          <g stroke="#eddcc4" stroke-width="7" stroke-linecap="round">
+            <line x1="0" y1="68" x2="420" y2="54" />
+            <line x1="0" y1="142" x2="420" y2="156" />
+            <line x1="92" y1="0" x2="112" y2="230" />
+            <line x1="252" y1="0" x2="232" y2="230" />
+            <line x1="358" y1="0" x2="338" y2="230" />
+          </g>
+          <g stroke="#ffffff" stroke-width="2" opacity="0.7">
+            <line x1="0" y1="68" x2="420" y2="54" />
+            <line x1="0" y1="142" x2="420" y2="156" />
+            <line x1="92" y1="0" x2="112" y2="230" />
+            <line x1="252" y1="0" x2="232" y2="230" />
+          </g>
+          <!-- Animated Golden-Wine Route Path -->
+          <path d="M56 184 C98 180, 108 134, 166 132 C214 130, 232 94, 286 92" fill="none" stroke="#d6b26e" stroke-width="7" stroke-linecap="round" opacity="0.4" />
+          <path class="route-dash" d="M56 184 C98 180, 108 134, 166 132 C214 130, 232 94, 286 92" fill="none" stroke="#6e1f2f" stroke-width="3.2" stroke-linecap="round" />
+          <!-- Starting Point Dot -->
+          <circle cx="56" cy="184" r="6" fill="#d6b26e" stroke="#6e1f2f" stroke-width="2" />
+          <!-- Pulsing Venue Pin -->
+          <g transform="translate(292, 88)">
+            <circle cx="0" cy="4" r="14" fill="rgba(110, 31, 47, 0.25)" class="pin-pulse" />
+            <path d="M0 -30 C-12 -30, -21 -21, -21 -9 C-21 6, 0 24, 0 24 C0 24, 21 6, 21 -9 C21 -21, 12 -30, 0 -30 Z" fill="#6e1f2f" stroke="#f4e2b8" stroke-width="2.2" />
+            <circle cx="0" cy="-10" r="6.5" fill="#f4e2b8" />
+          </g>
+          <!-- Compass Rose -->
+          <g transform="translate(376, 192)" opacity="0.72">
+            <circle cx="0" cy="0" r="16" fill="#fffdf9" stroke="#d6b26e" stroke-width="1.2" />
+            <polygon points="0,-11 3.5,0 0,3 -3.5,0" fill="#6e1f2f" />
+            <polygon points="0,11 3.5,0 0,-3 -3.5,0" fill="#d6b26e" />
+          </g>
+        </svg>
+
+        <div class="map-card-footer">
+          <div>
+            <div class="map-venue-label">Engagement Venue</div>
+            <div class="map-venue-title">Tap to view on Google Maps</div>
+          </div>
+          <span class="map-open-badge">Open Map &rarr;</span>
+        </div>
+      </a>
+
+      <div class="btn-row">
+        <a class="btn-primary" href="https://share.google/YzW29LJHp0cUBjqzn" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+          </svg>
+          <span>Get Directions</span>
+        </a>
+
+        <button type="button" class="btn-secondary" id="copy-address-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copy Address</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. CLOSING SECTION -->
+    <section id="closing" class="section-block" aria-label="Closing Blessings">
+      <div class="closing-card">
+        <div class="ganesh-medallion">
+          <svg width="38" height="38" aria-hidden="true"><use href="#ganesh-emblem" /></svg>
+        </div>
+        <h2 class="closing-message">We can&rsquo;t wait to celebrate with you</h2>
+        <div class="gold-flourish" style="margin: 2px auto;" aria-hidden="true"><span class="gold-diamond"></span></div>
+        <p class="closing-sub">With love, warmth &amp; joyful anticipation</p>
+        <p class="closing-families">The Ganji &amp; Bollam Families</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         UTILITY: TOAST MESSAGE (No alert/confirm)
+         ======================================================================= */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2800);
+      }
+
+      /* =======================================================================
+         1. OPENING 3D BOOK PRELOADER, PARALLAX ROSES & OPEN ANIMATION
+         ======================================================================= */
+      const bookIntro = document.getElementById('book-intro');
+      const book3d = document.getElementById('book-3d');
+      const introLoader = document.getElementById('intro-loader');
+      const tapPrompt = document.getElementById('tap-prompt');
+      const introRoses = document.querySelectorAll('.intro-rose');
+
+      let bookReady = false;
+      let bookOpened = false;
+
+      // Subtle parallax on opening roses (pointer + device motion)
+      function updateIntroParallax(nx, ny) {
+        if (bookOpened) return;
+        introRoses.forEach((rose) => {
+          const depth = Number(rose.dataset.depth || 14);
+          rose.style.transform = `translate3d(${nx * depth}px, ${ny * depth}px, 0)`;
+        });
+      }
+
+      if (bookIntro) {
+        bookIntro.addEventListener('pointermove', (e) => {
+          const nx = (e.clientX / window.innerWidth) - 0.5;
+          const ny = (e.clientY / window.innerHeight) - 0.5;
+          updateIntroParallax(nx, ny);
+        }, { passive: true });
+      }
+
+      // Wait for Google Fonts + Couple Image + brief smooth loader display
+      const minDelay = new Promise((res) => setTimeout(res, 700));
+      const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+      const coupleImgReady = new Promise((res) => {
+        const img = new Image();
+        const timer = setTimeout(res, 2200);
+        img.onload = img.onerror = () => {
+          clearTimeout(timer);
+          res();
+        };
+        img.src = 'https://i.pinimg.com/736x/70/e0/3a/70e03adb8885462ddc95dd584c5541db.jpg';
+      });
+
+      Promise.all([minDelay, fontsReady, coupleImgReady]).then(() => {
+        bookReady = true;
+        if (introLoader) introLoader.style.display = 'none';
+        if (tapPrompt) tapPrompt.classList.add('visible');
+      });
+
+      function openBookInvitation() {
+        if (!bookReady || bookOpened) return;
+        bookOpened = true;
+
+        book3d.classList.add('opening');
+        if (tapPrompt) tapPrompt.style.opacity = '0';
+
+        // Start gentle falling petals right as cover opens
+        startPetals();
+
+        // Zoom camera into the first page after 3D cover swings open
+        setTimeout(() => {
+          bookIntro.classList.add('zooming-out');
+          document.body.classList.remove('book-locked');
+        }, 950);
+
+        setTimeout(() => {
+          bookIntro.classList.add('hidden');
+        }, 1820);
+      }
+
+      book3d.addEventListener('click', openBookInvitation);
+      tapPrompt.addEventListener('click', openBookInvitation);
+      book3d.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openBookInvitation();
+        }
+      });
+
+      /* =======================================================================
+         FALLING ROSE PETALS CANVAS (LIGHTWEIGHT, PAUSES WHEN TAB HIDDEN)
+         ======================================================================= */
+      const petalCanvas = document.getElementById('petal-canvas');
+      const pCtx = petalCanvas.getContext('2d');
+      let petals = [];
+      let petalsRunning = false;
+      let petalRaf = null;
+
+      function resizePetalCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        petalCanvas.width = window.innerWidth * dpr;
+        petalCanvas.height = window.innerHeight * dpr;
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizePetalCanvas, { passive: true });
+      resizePetalCanvas();
+
+      function createPetal(startAtTop) {
+        const colors = ['#d9899b', '#e7b1bd', '#c7687d', '#e4c280'];
+        return {
+          x: Math.random() * window.innerWidth,
+          y: startAtTop ? -20 - Math.random() * 80 : Math.random() * window.innerHeight,
+          w: 7 + Math.random() * 7,
+          h: 4.5 + Math.random() * 4.5,
+          vy: 0.45 + Math.random() * 0.75,
+          vx: (Math.random() - 0.5) * 0.45,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.012 + Math.random() * 0.018,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.025,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 0.48 + Math.random() * 0.34
+        };
+      }
+
+      function initPetals() {
+        const count = window.innerWidth < 480 ? 16 : 24;
+        petals = Array.from({ length: count }, () => createPetal(true));
+      }
+
+      function drawPetals() {
+        if (!petalsRunning) return;
+        pCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.sway += p.swaySpeed;
+          p.x += p.vx + Math.sin(p.sway) * 0.45;
+          p.y += p.vy;
+          p.angle += p.spin;
+
+          if (p.y > window.innerHeight + 24) {
+            petals[i] = createPetal(true);
+            continue;
+          }
+
+          pCtx.save();
+          pCtx.translate(p.x, p.y);
+          pCtx.rotate(p.angle);
+          pCtx.globalAlpha = p.alpha;
+          pCtx.fillStyle = p.color;
+          pCtx.beginPath();
+          pCtx.ellipse(0, 0, p.w, p.h, 0, 0, Math.PI * 2);
+          pCtx.fill();
+          pCtx.restore();
+        }
+
+        petalRaf = requestAnimationFrame(drawPetals);
+      }
+
+      function startPetals() {
+        if (petalsRunning) return;
+        petalsRunning = true;
+        initPetals();
+        drawPetals();
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          cancelAnimationFrame(petalRaf);
+        } else if (petalsRunning) {
+          drawPetals();
+        }
+      });
+
+      /* =======================================================================
+         SUBTLE SCROLL PARALLAX ON CORNER ROSES
+         ======================================================================= */
+      const cornerTL = document.querySelector('.corner-rose.tl');
+      const cornerTR = document.querySelector('.corner-rose.tr');
+      const cornerBL = document.querySelector('.corner-rose.bl');
+      const cornerBR = document.querySelector('.corner-rose.br');
+
+      let scrollTicking = false;
+      window.addEventListener('scroll', () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          const offset = Math.min(window.scrollY * 0.035, 18);
+          if (cornerTL) cornerTL.style.transform = `translateY(${offset}px)`;
+          if (cornerTR) cornerTR.style.transform = `scaleX(-1) translateY(${offset}px)`;
+          if (cornerBL) cornerBL.style.transform = `scaleY(-1) translateY(${offset}px)`;
+          if (cornerBR) cornerBR.style.transform = `scale(-1, -1) translateY(${offset}px)`;
+          scrollTicking = false;
+        });
+      }, { passive: true });
+
+      /* =======================================================================
+         PAUSE OFF-SCREEN SECTION ANIMATIONS (MOBILE BATTERY & FPS)
+         ======================================================================= */
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('section.section-block, #hero');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('anim-paused', !entry.isIntersecting);
+          });
+        }, { threshold: 0.05 });
+
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      /* =======================================================================
+         3. SAVE THE DATE — INTERACTIVE DRAG/TAP SCROLL & PETAL/CONFETTI BURST
+         ======================================================================= */
+      const scrollPaper = document.getElementById('scroll-paper');
+      const scrollPaperInner = document.getElementById('scroll-paper-inner');
+      const tasselHandle = document.getElementById('tassel-handle');
+      const tasselHint = document.getElementById('tassel-hint');
+      const burstLayer = document.getElementById('burst-layer');
+
+      let isScrollOpen = false;
+      let isDragging = false;
+      let dragStartY = 0;
+      let currentHeight = 24;
+      let dragMoved = false;
+
+      function getTargetScrollHeight() {
+        return Math.max(scrollPaperInner.scrollHeight + 8, 250);
+      }
+
+      function triggerBurst() {
+        burstLayer.innerHTML = '';
+        const palette = ['#6e1f2f', '#d6b26e', '#e598a8', '#f39c12', '#f4e2b8'];
+        const pieceCount = 30;
+
+        for (let i = 0; i < pieceCount; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'burst-piece';
+          const angle = (Math.PI * 2 * i) / pieceCount + (Math.random() - 0.5) * 0.4;
+          const dist = 75 + Math.random() * 115;
+          const bx = Math.cos(angle) * dist;
+          const by = Math.sin(angle) * dist - 20;
+          const rot = (Math.random() - 0.5) * 520;
+          const size = 7 + Math.random() * 6;
+
+          piece.style.width = `${size}px`;
+          piece.style.height = `${size * 0.65}px`;
+          piece.style.background = palette[i % palette.length];
+          piece.style.setProperty('--bx', `${bx.toFixed(1)}px`);
+          piece.style.setProperty('--by', `${by.toFixed(1)}px`);
+          piece.style.setProperty('--br', `${rot.toFixed(0)}deg`);
+          burstLayer.appendChild(piece);
+        }
+
+        setTimeout(() => {
+          burstLayer.innerHTML = '';
+        }, 1500);
+      }
+
+      function unrollScroll() {
+        const targetH = getTargetScrollHeight();
+        scrollPaper.classList.remove('dragging');
+        scrollPaper.style.height = `${targetH}px`;
+        scrollPaper.setAttribute('aria-expanded', 'true');
+        tasselHint.classList.add('hidden');
+
+        if (!isScrollOpen) {
+          isScrollOpen = true;
+          triggerBurst();
+        }
+      }
+
+      function collapseScroll() {
+        isScrollOpen = false;
+        scrollPaper.classList.remove('dragging');
+        scrollPaper.style.height = '24px';
+        scrollPaper.setAttribute('aria-expanded', 'false');
+        tasselHint.classList.remove('hidden');
+      }
+
+      tasselHandle.addEventListener('pointerdown', (e) => {
+        if (isScrollOpen) return;
+        isDragging = true;
+        dragMoved = false;
+        dragStartY = e.clientY;
+        currentHeight = scrollPaper.getBoundingClientRect().height;
+        scrollPaper.classList.add('dragging');
+        tasselHandle.setPointerCapture(e.pointerId);
+      });
+
+      tasselHandle.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const deltaY = e.clientY - dragStartY;
+        if (Math.abs(deltaY) > 6) dragMoved = true;
+        const maxH = getTargetScrollHeight();
+        const nextH = Math.max(24, Math.min(maxH, currentHeight + deltaY * 1.35));
+        scrollPaper.style.height = `${nextH}px`;
+      });
+
+      function endTasselDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        const maxH = getTargetScrollHeight();
+        const nowH = scrollPaper.getBoundingClientRect().height;
+
+        if (!dragMoved || nowH > maxH * 0.34) {
+          unrollScroll();
+        } else {
+          collapseScroll();
+        }
+      }
+
+      tasselHandle.addEventListener('pointerup', endTasselDrag);
+      tasselHandle.addEventListener('pointercancel', endTasselDrag);
+
+      tasselHandle.addEventListener('click', () => {
+        if (dragMoved) return;
+        if (!isScrollOpen) {
+          unrollScroll();
+        }
+      });
+
+      tasselHandle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!isScrollOpen) unrollScroll();
+        }
+      });
+
+      /* =======================================================================
+         LIVE COUNTDOWN TO DECEMBER 13, 2026 · 10:45 AM IST
+         ======================================================================= */
+      const targetTime = new Date('2026-12-13T10:45:00+05:30').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+
+      function updateCountdown() {
+        const diff = Math.max(0, targetTime - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMins.textContent = String(mins).padStart(2, '0');
+        cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* =======================================================================
+         ADD TO CALENDAR (.ics FILE GENERATOR)
+         ======================================================================= */
+      document.getElementById('add-calendar-btn').addEventListener('click', () => {
+        try {
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Rakesh & Navya Engagement//EN',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'BEGIN:VEVENT',
+            'UID:rakesh-navya-engagement-2026@invitation',
+            'DTSTAMP:20261203T120000Z',
+            'DTSTART:20261213T051500Z',
+            'DTEND:20261213T083000Z',
+            'SUMMARY:Engagement Ceremony — Rakesh Ganji & Navya Sri Bollam',
+            'DESCRIPTION:Together with their families, Rakesh Ganji (Son of Rajendra Prasad & Sarala) and Navya Sri Bollam (Daughter of Anilkumar & Sunitha) warmly invite you to their Engagement Ceremony at 10:45 AM. Venue: https://share.google/YzW29LJHp0cUBjqzn',
+            'LOCATION:https://share.google/YzW29LJHp0cUBjqzn',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'Rakesh-Navya-Engagement.ics';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Calendar invite downloaded!');
+        } catch (err) {
+          showToast('Could not download calendar file.');
+        }
+      });
+
+      /* =======================================================================
+         4. OUR STORY — SWIPEABLE CAROUSEL WITH DOTS & ARROWS
+         ======================================================================= */
+      const track = document.getElementById('carousel-track');
+      const viewport = document.getElementById('carousel-viewport');
+      const dots = Array.from(document.querySelectorAll('.carousel-dot'));
+      const prevBtn = document.getElementById('story-prev');
+      const nextBtn = document.getElementById('story-next');
+      const totalSlides = dots.length;
+      let activeSlide = 0;
+
+      function goToSlide(idx) {
+        activeSlide = (idx + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${activeSlide * 100}%)`;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === activeSlide);
+        });
+      }
+
+      prevBtn.addEventListener('click', () => goToSlide(activeSlide - 1));
+      nextBtn.addEventListener('click', () => goToSlide(activeSlide + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => goToSlide(Number(dot.dataset.index)));
+      });
+
+      // Touch & Pointer Swipe Support
+      let touchStartX = 0;
+      let touchDeltaX = 0;
+
+      viewport.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchDeltaX = 0;
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', (e) => {
+        touchDeltaX = e.touches[0].clientX - touchStartX;
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', () => {
+        if (Math.abs(touchDeltaX) > 42) {
+          goToSlide(touchDeltaX < 0 ? activeSlide + 1 : activeSlide - 1);
+        }
+      }, { passive: true });
+
+      /* =======================================================================
+         5. LOCATION — COPY ADDRESS BUTTON (iFrame-safe execCommand fallback)
+         ======================================================================= */
+      const copyBtn = document.getElementById('copy-address-btn');
+      const venueShareText = 'Rakesh & Navya Engagement Venue (Dec 13, 2026 at 10:45 AM): https://share.google/YzW29LJHp0cUBjqzn';
+
+      copyBtn.addEventListener('click', () => {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = venueShareText;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast('Venue link copied to clipboard!');
+        } catch (err) {
+          showToast('Tap Get Directions to open the map.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
